@@ -1,4 +1,6 @@
 version: 2
+# Version updates default to a three-day cooldown when none is configured.
+# Set default-days to 0 to remove that delay.
 updates:
   - package-ecosystem: cargo
     directory: /
@@ -9,7 +11,7 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
     cooldown:
-      default-days: 7
+      default-days: 0
   - package-ecosystem: rust-toolchain
     directory: /
     schedule:
@@ -19,7 +21,7 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
     cooldown:
-      default-days: 7
+      default-days: 0
   # Flake inputs are git revisions, not SemVer, so this group has no
   # update-types: the updater only groups versions it can classify.
   - package-ecosystem: nix
@@ -30,7 +32,7 @@ updates:
       nix:
         patterns: ["*"]
     cooldown:
-      default-days: 7
+      default-days: 0
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -40,4 +42,4 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
     cooldown:
-      default-days: 7
+      default-days: 0
