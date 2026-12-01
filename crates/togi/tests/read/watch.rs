@@ -1,10 +1,15 @@
 use std::os::fd::OwnedFd;
-use std::process::{Child, Command, Stdio};
+use std::process::Child;
+#[cfg(target_os = "linux")]
+use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
+#[cfg(target_os = "linux")]
 use rustix::process::{Pid, Signal, kill_process};
+#[cfg(target_os = "linux")]
 use rustix::termios::{LocalModes, Winsize, tcgetattr, tcsetwinsize};
+#[cfg(target_os = "linux")]
 use togi_render::open_pty;
 use togi_watchtest::Scenario;
 
@@ -14,6 +19,7 @@ use super::support::{
 
 pub(crate) const BOUND: Duration = Duration::from_secs(30);
 pub(crate) const HIDE_CURSOR: &[u8] = b"\x1b[?25l";
+#[cfg(target_os = "linux")]
 const SHOW_CURSOR: &[u8] = b"\x1b[?25h";
 
 #[test]
@@ -202,6 +208,7 @@ pub(crate) fn contains(haystack: &[u8], needle: &[u8]) -> bool {
         .any(|window| window == needle)
 }
 
+#[cfg(target_os = "linux")]
 #[derive(Clone, Copy, Debug)]
 enum Ending {
     Signal(Signal),
@@ -210,24 +217,29 @@ enum Ending {
 }
 
 /// The four quit keys, as raw mode delivers them: `q`, `Q`, Ctrl-C and Ctrl-D.
+#[cfg(target_os = "linux")]
 const QUIT_KEYS: &[u8] = b"qQ\x03\x04";
 
 #[test]
+#[cfg(target_os = "linux")]
 fn real_process_sigint_ends_a_live_watch_with_the_terminal_restored() {
     a_live_watch_ends_with_the_terminal_restored(false, Ending::Signal(Signal::INT));
 }
 
 #[test]
+#[cfg(target_os = "linux")]
 fn real_process_sigterm_ends_a_live_watch_with_the_terminal_restored() {
     a_live_watch_ends_with_the_terminal_restored(false, Ending::Signal(Signal::TERM));
 }
 
 #[test]
+#[cfg(target_os = "linux")]
 fn real_process_sighup_ends_a_live_watch_with_the_terminal_restored() {
     a_live_watch_ends_with_the_terminal_restored(false, Ending::Signal(Signal::HUP));
 }
 
 #[test]
+#[cfg(target_os = "linux")]
 fn real_process_q_ends_a_standalone_live_watch_with_the_terminal_restored() {
     a_live_watch_ends_with_the_terminal_restored(false, Ending::Keys(b"q"));
 }
@@ -235,15 +247,18 @@ fn real_process_q_ends_a_standalone_live_watch_with_the_terminal_restored() {
 #[test_case::test_case(b"Q"; "uppercase q")]
 #[test_case::test_case(b"\x03"; "control c")]
 #[test_case::test_case(b"\x04"; "control d")]
+#[cfg(target_os = "linux")]
 fn real_process_every_quit_key_ends_a_standalone_live_watch(key: &'static [u8]) {
     a_live_watch_ends_with_the_terminal_restored(false, Ending::Keys(key));
 }
 
 #[test]
+#[cfg(target_os = "linux")]
 fn real_process_a_tuning_boot_watch_ignores_the_quit_keys_and_still_stops_on_sigterm() {
     a_live_watch_ends_with_the_terminal_restored(true, Ending::Signal(Signal::TERM));
 }
 
+#[cfg(target_os = "linux")]
 fn a_live_watch_ends_with_the_terminal_restored(tuning_boot: bool, ending: Ending) {
     let dir = tempfile::tempdir().unwrap();
     togi_watchtest::install(dir.path(), Scenario::Nonzero).unwrap();
