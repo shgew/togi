@@ -2,7 +2,7 @@
 
 ## Changes
 
-<!-- Include when a view shows something the file list can't: the smallest one that makes the point, such as pseudocode, a call tree or a diff. For behavior, link the owner-approved docs/model.md diff; distinguish design from shipped behavior. -->
+<!-- For a behavior change, always link the owner-approved docs/model.md diff and distinguish design from shipped behavior. Add a view when it shows something the file list can't: the smallest one that makes the point, such as pseudocode, a call tree or a diff. -->
 
 ## Evidence
 
@@ -10,6 +10,6 @@
 
 ## Risk
 
-<!-- Leave out when a revert fully undoes the change. Otherwise: what could break, who would notice, and how to undo it when a revert alone can't; name affected behavior or safety invariants. If existing journals become unreadable or recorded decisions unrepeatable, say which SCHEMA or RULESET changed and that old journals are refused, and follow the pre-1.0 delivery rules in AGENTS.md (Keeping docs current). -->
+<!-- Required when existing journals become unreadable or recorded decisions unrepeatable: say which SCHEMA or RULESET changed and that old journals are refused, and follow the pre-1.0 delivery rules in AGENTS.md (Keeping docs current). Otherwise leave it out when a revert fully undoes the change; when it can't, say what could break, who would notice and how to undo it, naming affected behavior or safety invariants. -->
 
 <!-- Closes #N only when all Acceptance is met; otherwise Refs #N. Omit for a direct request without an issue. -->
