@@ -1,5 +1,8 @@
 # togi
 
+> [!IMPORTANT]
+> togi is archived and no longer maintained.
+
 > [!WARNING]
 > togi is pre-1.0. It writes Curve Optimizer offsets to your CPU through `ryzen_smu`, and mapping where each CCD fails means running it until it fails: expect crashes, reboots and lost work in anything else running. A new version can refuse to continue a session written by an older one. Run it at your own risk.
 
